@@ -2275,11 +2275,12 @@ function toolKnowledge(i){
   var cs=AIC.filter(function(c){return c.topic===topic&&c.type==='s'&&!/Coach Q&A/i.test(c.title)});
   var qs=AIC.filter(function(c){return c.topic===topic&&c.type==='q'});
   if(!cs.length&&!qs.length)return '';
+  var firstOpen=true;
   function group(label,list,qa){
     if(!list.length)return '';
     var h='<div class="kn-group">'+label+' · '+list.length+'</div>';
     list.forEach(function(c,k){
-      h+='<details class="kn-sec'+(qa?' kn-q':'')+'"'+(k===0&&label===L.gW?' open':'')+'><summary><span class="kn-num">'+(qa?'?':(k+1<10?'0':'')+(k+1))+'</span><span>'+aiEsc(knClean(c.title))+'</span></summary><div class="kn-body">'+c.html+'</div></details>';
+      h+='<details class="kn-sec'+(qa?' kn-q':'')+'"'+(firstOpen&&!qa?(firstOpen=false,' open'):'')+'><summary><span class="kn-num">'+(qa?'?':(k+1<10?'0':'')+(k+1))+'</span><span>'+aiEsc(knClean(c.title))+'</span></summary><div class="kn-body">'+c.html+'</div></details>';
     });
     return h;
   }
