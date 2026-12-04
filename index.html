@@ -243,6 +243,63 @@ details.kn-sec[open]>summary::after{transform:rotate(180deg)}
 .kn-body .ai-p{margin:8px 0}
 .kn-q>summary .kn-num{background:var(--gold);color:#262626}
 .kn-meta{font-size:11.5px;color:var(--mu);margin:2px 0 0;font-weight:400}
+/* ===== Certificate lock / unlock ===== */
+.cl-box{position:relative;overflow:hidden;text-align:center;padding:26px 18px 22px}
+.cl-preview{position:absolute;inset:14px;border-radius:12px;border:3px double var(--gold);opacity:.35;filter:blur(3px);pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 22px,rgba(212,175,55,.18) 22px 24px)}
+.cl-lockwrap{position:relative;width:96px;height:96px;margin:6px auto 12px;display:grid;place-items:center}
+.cl-lockwrap::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(circle,rgba(227,30,36,.28),transparent 70%);animation:clPulse 2.6s ease-in-out infinite}
+@keyframes clPulse{0%,100%{transform:scale(.9);opacity:.6}50%{transform:scale(1.15);opacity:1}}
+.cl-lock-svg{position:relative;width:76px;height:76px;color:var(--red);animation:clSway 3.2s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(227,30,36,.35))}
+@keyframes clSway{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-9deg)}92%{transform:rotate(8deg)}95%{transform:rotate(-5deg)}98%{transform:rotate(3deg)}}
+.cl-lock-svg.cl-open{animation:clGreen .5s .35s forwards}
+@keyframes clGreen{to{color:var(--ok);filter:drop-shadow(0 6px 14px rgba(26,143,77,.5))}}
+.cl-lock-svg .cl-shackle{transform-box:fill-box;transform-origin:left bottom}
+.cl-lock-svg.cl-open .cl-shackle{animation:clShackle .9s .3s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes clShackle{0%{transform:translateY(0) rotate(0)}55%{transform:translateY(-9px) rotate(0)}100%{transform:translateY(-9px) rotate(-36deg)}}
+.cl-title{margin:0 0 6px;font-size:21px}
+.cl-desc{max-width:520px;margin:0 auto 16px;font-size:14px;color:var(--mu);line-height:1.65}
+.cl-ring{--p:0;width:96px;height:96px;border-radius:50%;margin:0 auto 6px;background:conic-gradient(var(--red) calc(var(--p)*1%),var(--bd) 0);display:grid;place-items:center;position:relative;transition:background .8s}
+.cl-ring::before{content:"";position:absolute;inset:10px;background:var(--card);border-radius:50%}
+.cl-ring b{position:relative;font-size:20px}
+.cl-cap{font-size:12.5px;color:var(--mu);margin-bottom:14px}
+.cl-list{text-align:left;max-width:520px;margin:0 auto;display:grid;gap:10px}
+.cl-row{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--card);animation:fadeUp .45s ease both}
+.cl-row.ok{border-color:var(--ok);background:linear-gradient(90deg,rgba(26,143,77,.10),transparent)}
+.cl-ic{font-size:26px;line-height:1;flex:none}
+.cl-info{flex:1;min-width:0}
+.cl-info b{display:block;font-size:14.5px;margin-bottom:5px}
+.cl-info .bar{height:6px}
+.cl-state{flex:none;font-size:12px;font-weight:800;color:var(--ok)}
+.cl-row .btn.sm{margin:0;font-size:13px;padding:8px 12px}
+/* unlock stage */
+.cl-stage{position:relative;text-align:center;padding:30px 10px;animation:fadeIn .3s}
+.cl-stage.out{opacity:0;transform:scale(.96);transition:.5s}
+.cl-glow{position:absolute;left:50%;top:84px;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.9),rgba(212,175,55,0) 70%);animation:clGlow 1.6s .55s ease-out forwards;opacity:0}
+@keyframes clGlow{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(26)}}
+.cl-spark{position:absolute;left:50%;top:84px;width:0;height:0}
+.cl-spark i{position:absolute;width:8px;height:8px;border-radius:2px;background:var(--gold);opacity:0;animation:clSpark 1.3s .6s ease-out forwards;transform:rotate(var(--r)) translateX(0)}
+.cl-spark i:nth-child(3n){background:var(--red)}
+.cl-spark i:nth-child(3n+1){background:var(--ok)}
+@keyframes clSpark{0%{opacity:1;transform:rotate(var(--r)) translateX(0) scale(1)}100%{opacity:0;transform:rotate(var(--r)) translateX(var(--d)) scale(.3)}}
+.cl-stage h3{position:relative;margin:4px 0 0;font-size:22px;animation:fadeUp .6s .9s both}
+/* reveal */
+.cert-hold{opacity:0}
+.cert-reveal{animation:certIn 1s cubic-bezier(.2,.9,.3,1.1) both;position:relative}
+@keyframes certIn{0%{opacity:0;transform:scale(.9) translateY(24px);filter:blur(8px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+.cert-reveal::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(-120%);animation:certShine 1.3s .7s ease-out forwards}
+@keyframes certShine{to{transform:translateX(120%)}}
+.cert-reveal .certificate{animation:certGlow 2.4s .3s ease-out}
+@keyframes certGlow{0%{box-shadow:0 0 0 0 rgba(212,175,55,.8)}60%{box-shadow:0 0 0 26px rgba(212,175,55,0)}100%{box-shadow:0 10px 40px rgba(0,0,0,.15)}}
+.cl-banner{display:flex;align-items:center;gap:10px;padding:12px 14px;margin-bottom:14px;border-radius:12px;border:1px solid var(--ok);background:linear-gradient(90deg,rgba(26,143,77,.14),transparent);font-weight:700;animation:fadeUp .5s both}
+.btn.pulse{animation:btnPulse 1.8s 1.4s ease-in-out 3}
+@keyframes btnPulse{0%,100%{box-shadow:0 0 0 0 rgba(227,30,36,.55)}50%{box-shadow:0 0 0 14px rgba(227,30,36,0)}}
+/* celebration popup */
+#certPop{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:18px;animation:fadeIn .3s}
+#certPop .box{background:var(--card);border-radius:22px;padding:30px 26px 24px;max-width:420px;width:100%;text-align:center;position:relative;overflow:hidden;animation:pop .6s cubic-bezier(.2,1.5,.4,1)}
+#certPop .box .cl-lockwrap{margin-top:0}
+#certPop .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+#certPop .btn{margin:0;width:auto}
+@media print{.cert-reveal{animation:none!important;transform:none!important;filter:none!important}.cert-reveal::after,.cl-stage,#certPop{display:none!important}.cert-reveal .certificate{animation:none!important}}
 .stars{display:flex;gap:6px;margin:8px 0 4px}
 .stars button{background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:var(--bd);transition:transform .15s,color .15s;padding:0}
 .stars button.on{color:var(--gold);animation:pop .35s}
@@ -2240,6 +2297,7 @@ function updateProgress(){
   var n=totalDone(),pct=Math.round(n/T.length*100);
   document.getElementById('tb').style.width=pct+'%';
   document.getElementById('tp').textContent=n+' / '+T.length+' ('+pct+'%)';
+  if(window.certTabLabel)certTabLabel();
 }
 
 /* =========================================================
@@ -2260,7 +2318,7 @@ function openMod(i){
 document.getElementById('back').onclick=function(){
   document.getElementById('mod').classList.add('hide');
   document.getElementById('home').classList.remove('hide');
-  renderGrid();updateProgress();
+  renderGrid();updateProgress();renderCert();
 };
 
 /* ---- Tool knowledge base: shows only the knowledge that belongs to this tool ---- */
@@ -2320,7 +2378,7 @@ function renderSteps(i){
     var sp=document.createElement('span');sp.textContent=t(k);
     cb.onchange=function(){
       s[idx]=cb.checked;save();
-      if(isDone(i)){toast(t('toastDone'));burst(li)}
+      if(isDone(i)){toast(t('toastDone'));burst(li);certAfterProgress()}
       updateProgress();
     };
     li.appendChild(cb);li.appendChild(sp);ul.appendChild(li);
@@ -2346,7 +2404,7 @@ function renderQuiz(i){
           b.classList.add('good','pop');
           answered[qi]=oi;save();
           burst(b);
-          if(isDone(i)){toast(t('toastDone'))}
+          if(isDone(i)){toast(t('toastDone'));certAfterProgress()}
           updateProgress();
         }else{
           b.classList.add('bad','shake');
@@ -2477,15 +2535,55 @@ function renderKnow(){
 /* =========================================================
    CERTIFICATE
    ========================================================= */
+/* ---------- Certificate: locked until the training is completed ---------- */
+var CT={
+ si:{lockT:'සහතිකය තවම අගුලුලා ඇත 🔒',lockD:'ඔබේ ස්ථරයට අදාළ ★ ප්‍රමුඛ මෙවලම් සියල්ල (පියවර 3 සහ සියලු quiz ප්‍රශ්න) සම්පූර්ණ කළ පසු පමණක් සහතිකය බලා මුද්‍රණය කළ හැක.',prog:'සම්පූර්ණ කළ මෙවලම්',start:'ආරම්භ කරන්න',cont:'දිගටම කරන්න',done:'සම්පූර්ණයි ✓',unT:'සහතිකය අගුලු හැරියා! 🎉',unS:'ඔබ පුහුණුව සම්පූර්ණ කළා. සුභ පැතුම්, {n}!',open:'සහතිකය බලන්න',later:'පසුව',banner:'🎓 පුහුණුව සම්පූර්ණයි — ඔබට සහතිකය මුද්‍රණය කළ හැක.'},
+ en:{lockT:'Certificate locked 🔒',lockD:'Complete every ★ priority tool for your level (all 3 steps and every quiz question) to unlock your certificate. Only then can you view and print it.',prog:'Tools completed',start:'Start',cont:'Continue',done:'Completed ✓',unT:'Certificate unlocked! 🎉',unS:'You completed the training. Congratulations, {n}!',open:'View certificate',later:'Later',banner:'🎓 Training complete — you can now print your certificate.'},
+ ta:{lockT:'சான்றிதழ் பூட்டப்பட்டுள்ளது 🔒',lockD:'உங்கள் நிலைக்கான ★ முக்கிய கருவிகள் அனைத்தையும் (3 படிகள் மற்றும் அனைத்து வினாக்கள்) முடித்த பின்னரே சான்றிதழைப் பார்க்கவும் அச்சிடவும் முடியும்.',prog:'முடிந்த கருவிகள்',start:'தொடங்கு',cont:'தொடர்',done:'முடிந்தது ✓',unT:'சான்றிதழ் திறக்கப்பட்டது! 🎉',unS:'நீங்கள் பயிற்சியை முடித்துவிட்டீர்கள். வாழ்த்துகள், {n}!',open:'சான்றிதழைப் பார்',later:'பிறகு',banner:'🎓 பயிற்சி முடிந்தது — இப்போது சான்றிதழை அச்சிடலாம்.'}
+};
+function ct(k){var d=CT[S.lang]||CT.si;return d[k]!=null?d[k]:CT.si[k]}
+var LOCK_SVG='<svg viewBox="0 0 64 64" class="cl-lock-svg%C%" aria-hidden="true"><g class="cl-shackle"><path d="M20 29V20a12 12 0 0 1 24 0v9" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></g><rect x="12" y="28" width="40" height="30" rx="7" fill="currentColor"/><circle cx="32" cy="41" r="4.6" fill="#fff"/><rect x="30" y="43" width="4" height="9" rx="2" fill="#fff"/></svg>';
+function lockSvg(open){return LOCK_SVG.replace('%C%',open?' cl-open':'')}
+function toolPct(i){
+  var s=st(i),q=qz(i),n=s.filter(Boolean).length;
+  T[i].q.forEach(function(x,k){if(q[k]===x.a)n++});
+  return Math.round(n/(3+T[i].q.length)*100);
+}
+function certInfo(){
+  var pr=PRI[S.ly]||[],miss=pr.filter(function(i){return !isDone(i)});
+  var sum=0;pr.forEach(function(i){sum+=isDone(i)?100:toolPct(i)});
+  return {pr:pr,miss:miss,ok:miss.length===0,done:pr.length-miss.length,pct:pr.length?Math.round(sum/pr.length):0};
+}
+function certKey(k){return 'dca_cert_'+k+'_'+(S.ep||'x')}
+function certFlag(k){try{return localStorage.getItem(certKey(k))==='1'}catch(e){return false}}
+function certSet(k){try{localStorage.setItem(certKey(k),'1')}catch(e){}}
+function certTabLabel(){
+  var b=document.querySelector('.tab[data-t="t4"]');if(!b)return;
+  b.textContent=(certInfo().ok?'🏆 ':'🔒 ')+t('t4');
+}
+(function(){var al=applyLang;applyLang=function(){al();certTabLabel()}})();
+
 function renderCert(){
-  var pr=PRI[S.ly]||[];
-  var miss=pr.filter(function(i){return !isDone(i)});
-  var ok=miss.length===0;
-  var h='';
-  if(!ok){
-    h+='<div class="warn" style="margin-bottom:12px">'+t('cl')+miss.map(function(i){return T[i].n}).join(', ')+'</div>';
+  var ci=certInfo(),host=document.getElementById('t4');
+  certTabLabel();
+  if(!ci.ok){ /* LOCKED — the certificate is not even built until the training is complete */
+    var h='<div class="card cl-box"><div class="cl-preview"></div>'
+     +'<div class="cl-lockwrap">'+lockSvg(false)+'</div>'
+     +'<h2 class="cl-title">'+ct('lockT')+'</h2><p class="cl-desc">'+ct('lockD')+'</p>'
+     +'<div class="cl-ring" style="--p:'+ci.pct+'"><b>'+ci.pct+'%</b></div>'
+     +'<div class="cl-cap">'+ct('prog')+': '+ci.done+' / '+ci.pr.length+'</div><div class="cl-list">';
+    ci.pr.forEach(function(i,k){
+      var d=isDone(i),pc=toolPct(i);
+      h+='<div class="cl-row'+(d?' ok':'')+'" style="animation-delay:'+(k*.08)+'s"><span class="cl-ic">'+T[i].i+'</span><div class="cl-info"><b>★ '+T[i].n+'</b><div class="bar"><i style="width:'+(d?100:pc)+'%"></i></div></div>'
+        +(d?'<span class="cl-state">'+ct('done')+'</span>':'<button type="button" class="btn sm" data-open="'+i+'">'+(pc>0?ct('cont'):ct('start'))+' · '+pc+'%</button>')+'</div>';
+    });
+    host.innerHTML=h+'</div></div>';
+    host.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(){openMod(parseInt(b.dataset.open,10))}});
+    return;
   }
-  h+='<div style="overflow:hidden"><div id="certwrap"><div class="certificate">'
+  /* UNLOCKED */
+  var pr=ci.pr,first=!certFlag('seen');
+  var cert='<div style="overflow:hidden"><div id="certwrap"><div class="certificate">'
    +'<div class="outer-border"></div><div class="inner-border"></div>'
    +'<div class="content">'
    +'<div class="academy">DIGITAL CULTURE ACADEMY</div>'
@@ -2504,18 +2602,53 @@ function renderCert(){
    +'</div></div>'
    +'<div class="seal">DCA<br>VERIFIED</div>'
    +'</div></div></div>';
-  h+='<button class="btn" id="prt">'+t('pr')+'</button>';
-  document.getElementById('t4').innerHTML=h;
+  var banner='<div class="cl-banner">'+ct('banner')+'</div>';
+  var print='<button class="btn pulse" id="prt" type="button">🖨️ '+t('pr')+'</button>';
+  if(first){
+    var sp='';for(var k=0;k<14;k++)sp+='<i style="--r:'+(k*(360/14))+'deg;--d:'+(70+(k%3)*28)+'px"></i>';
+    host.innerHTML='<div class="card"><div class="cl-stage" id="clStage"><div class="cl-glow"></div><div class="cl-spark">'+sp+'</div><div class="cl-lockwrap">'+lockSvg(true)+'</div><h3>'+ct('unT')+'</h3></div>'
+      +'<div id="clBody" class="cert-hold" style="display:none">'+banner+cert+print+'</div></div>';
+    certSet('seen');
+    setTimeout(function(){burst(document.querySelector('#clStage .cl-lockwrap'))},650);
+    setTimeout(function(){
+      var st_=document.getElementById('clStage'),bd=document.getElementById('clBody');if(!st_||!bd)return;
+      st_.classList.add('out');
+      setTimeout(function(){if(!document.getElementById('clBody'))return;st_.style.display='none';bd.style.display='block';bd.className='cert-reveal';fitCert()},450);
+    },2300);
+  }else{
+    host.innerHTML='<div class="card"><div class="cert-reveal">'+banner+cert+print+'</div></div>';
+  }
   var p=document.getElementById('prt');
-  if(p)p.onclick=function(){window.print()};
+  if(p)p.onclick=function(){if(certInfo().ok)window.print()};
   fitCert();
   window.onresize=fitCert;
+}
+
+/* celebration the moment the last required tool is completed */
+function certAfterProgress(){
+  if(!certInfo().ok||certFlag('pop')||document.getElementById('certPop'))return;
+  certSet('pop');
+  var pop=document.createElement('div');pop.id='certPop';pop.setAttribute('role','dialog');
+  pop.innerHTML='<div class="box"><div class="cl-lockwrap" id="clPopLock">'+lockSvg(true)+'</div><h2 class="cl-title">'+ct('unT')+'</h2><p class="cl-desc" style="margin-bottom:0">'+ct('unS').replace('{n}',aiEsc(S.nm||''))+'</p><div class="row"><button type="button" class="btn" id="clPopGo">🏆 '+ct('open')+'</button><button type="button" class="btn ghost" id="clPopLater">'+ct('later')+'</button></div></div>';
+  document.body.appendChild(pop);
+  [500,900,1400].forEach(function(ms){setTimeout(function(){var l=document.getElementById('clPopLock');if(l)burst(l)},ms)});
+  function close(){pop.remove()}
+  document.getElementById('clPopLater').onclick=close;
+  document.getElementById('clPopGo').onclick=function(){
+    close();
+    document.getElementById('mod').classList.add('hide');
+    document.getElementById('home').classList.remove('hide');
+    renderGrid();updateProgress();
+    var tb=document.querySelector('.tab[data-t="t4"]');if(tb)tb.click();
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
 }
 function fitCert(){
   var host=document.getElementById('t4');
   var cw=document.getElementById('certwrap');
   if(!host||!cw)return;
-  var s=Math.min(1,host.clientWidth/1123);
+  var avail=cw.parentElement.clientWidth||host.clientWidth;
+  var s=Math.min(1,avail/1123);
   cw.style.transform='scale('+s+')';
   cw.parentElement.style.height=(794*s)+'px';
 }
